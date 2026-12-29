@@ -455,7 +455,7 @@ fn sourced_image(path: &Path, size: u32, kind: Kind) -> anyhow::Result<SourcedIm
             return Ok((b, Some(PictureSource::Thumbnail)));
         }
         // SVG drawings from the file itself (issue 1001): Windows has no thumbnail provider for them either
-        if path.extension().is_some_and(|e| e.eq_ignore_ascii_case("svg"))
+        if is_drawing(path)
             && let Some(b) = crate::look::decode::svg_thumbnail(path, size)
         {
             return Ok((b, Some(PictureSource::File)));
@@ -1967,7 +1967,12 @@ fn is_quick(req: &Request) -> bool {
         || is_common_picture(&req.path)
         || crate::embedded_thumb::handles(&req.path)
         || crate::psd_thumb::handles(&req.path)
-        || req.path.extension().is_some_and(|e| e.eq_ignore_ascii_case("svg"))
+        || is_drawing(&req.path)
+}
+
+/// A drawing [`crate::look::decode::svg_thumbnail`] is asked for.
+fn is_drawing(path: &Path) -> bool {
+    path.extension().is_some_and(|e| e.eq_ignore_ascii_case("svg") || e.eq_ignore_ascii_case("svghmi"))
 }
 
 /// The index `take_next` serves: the first request the caller may take in the newest frame that

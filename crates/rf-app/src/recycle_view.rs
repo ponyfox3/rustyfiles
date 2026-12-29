@@ -894,6 +894,7 @@ impl RecycleView {
                     let _ = me.update(cx, |v, cx| {
                         v.activity.busy = false;
                         v.status = recycle_text::empty_status(&report);
+                        crate::undo::forget_emptied(cx);
                         v.reload(cx);
                     });
                 })
@@ -968,6 +969,7 @@ impl RecycleView {
             let _ = this.update(cx, |v, cx| {
                 v.activity.busy = false;
                 v.status = Some(recycle_text::delete_status(&report));
+                crate::undo::forget_emptied(cx);
                 v.reload(cx);
             });
         })

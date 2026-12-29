@@ -579,6 +579,46 @@ pub fn next_labels() -> (Option<&'static str>, Option<&'static str>) {
     (h.undo.last().map(|e| label(&e.op)), h.redo.last().map(|e| label(&e.op)))
 }
 
+/// Whether nothing of `op` is left that its Undo could work on: every item is out of the Recycle Bin, or what was created is no
+/// longer there. The folder it was in has to be there, or its drive is only away. Blocks.
+fn nothing_left(op: &UndoOp) -> bool {
+    let gone = |p: &Path| std::fs::symlink_metadata(p).is_err_and(|e| e.kind() == std::io::ErrorKind::NotFound) && p.parent().is_some_and(Path::is_dir);
+    match op {
+        UndoOp::Recycled { pairs } => pairs.iter().all(|(_, bin)| gone(bin)),
+        UndoOp::Created { path } => gone(path),
+        UndoOp::CreatedAll { paths } => paths.iter().all(|p| gone(p)),
+        _ => false,
+    }
+}
+
+/// Takes the operations off the top of the undo stack that `spent` finds nothing left of. The disk is asked without the lock; when the
+/// history became another one meanwhile, nothing is taken.
+fn drop_spent(history: &Mutex<History>, spent: impl Fn(&Entry) -> bool) {
+    let (stack, changes) = {
+        let h = history.lock();
+        if h.pending.is_some() || h.asking { return }
+        (h.undo.clone(), h.changes)
+    };
+    let left = stack.iter().rposition(|e| !spent(e)).map_or(0, |i| i + 1);
+    let mut h = history.lock();
+    if left < stack.len() && h.pending.is_none() && !h.asking && h.changes == changes && h.undo.len() == stack.len() {
+        h.undo.truncate(left);
+        h.changes += 1;
+    }
+}
+
+/// Forgets a delete whose items are gone from the Recycle Bin, and the creation of what was deleted that way.
+///
+/// WHY (issue 7819): the bin can be emptied on its page, from the sidebar, the Dock, the desktop or by Windows, and nobody told the
+/// history. The menus still offered to undo the delete, and it failed with "not found". Asked when a window comes to the front and
+/// after the emptying in this process; nothing is asked while the last operation is no delete.
+pub fn forget_emptied(cx: &App) {
+    if !HISTORY.lock().undo.last().is_some_and(|e| matches!(e.op, UndoOp::Recycled { .. })) {
+        return;
+    }
+    cx.background_spawn(async { drop_spent(&HISTORY, |e| nothing_left(&e.op) && trouble(e.drives.needed(&e.op, Replay::Undo)).is_none()) }).detach();
+}
+
 /// Reverses the most recent operation (in the background, through the Status Center).
 pub fn undo(cx: &mut App) {
     replay(Replay::Undo, cx);
@@ -1051,6 +1091,35 @@ mod tests {
         }
         let pairs = vec![pair("moved", "moved to"), pair("stayed", "stayed to"), pair("taken", "taken to"), pair("gone", "gone to")];
         assert_eq!(super::arrived(pairs), [pair("moved", "moved to")]);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// Issue 7819: the bin was emptied, and the menu still offered to undo the delete and the creation before it.
+    #[test]
+    fn a_delete_whose_items_left_the_bin_is_forgotten() {
+        let dir = std::env::temp_dir().join(format!("rf-undo-emptied-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("bin")).unwrap();
+        let item = |n: &str| (dir.join(n), dir.join("bin").join(n));
+        let older = UndoOp::Renamed { from: "a".into(), to: "b".into() };
+        let after = |ops: Vec<UndoOp>| {
+            let h = super::Mutex::new(History::default());
+            ops.into_iter().for_each(|op| h.lock().push(op));
+            super::drop_spent(&h, |e| super::nothing_left(&e.op));
+            h.into_inner().undo.len()
+        };
+        let made = UndoOp::Created { path: dir.join("one") };
+        let deleted = UndoOp::Recycled { pairs: vec![item("one"), item("two")] };
+        // one of the two is still in the bin
+        std::fs::write(dir.join("bin").join("two"), "").unwrap();
+        assert_eq!(after(vec![older.clone(), made.clone(), deleted.clone()]), 3);
+        // emptied: the delete goes, and so does the creation of what it deleted
+        std::fs::remove_file(dir.join("bin").join("two")).unwrap();
+        assert_eq!(after(vec![older.clone(), made.clone(), deleted.clone()]), 1);
+        // something newer on top is not passed over
+        assert_eq!(after(vec![deleted, older.clone()]), 2);
+        // a drive that is away is no emptied bin
+        let away = UndoOp::Recycled { pairs: vec![(dir.join("x"), dir.join("no such bin").join("x"))] };
+        assert_eq!(after(vec![older, away]), 2);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

@@ -855,7 +855,7 @@ fn open_main_window_in_front_with_start(
     Some(outcome)
 }
 
-/// Starts main-process background services (Explorer window catch, Win+E keylayer, state pipe, Dock, organizer, Ferry)
+/// Starts main-process background services (Explorer window catch, pointer effects, Win+E keylayer, state pipe, Dock, organizer, Ferry)
 /// once for the primary single-instance process. Idempotent: safe to call both at startup and when a `--pick` /
 /// `--quick-search` primary process later opens a main window or stays in the notification area.
 pub(crate) fn activate_main_services(cx: &mut App) {
@@ -865,6 +865,7 @@ pub(crate) fn activate_main_services(cx: &mut App) {
     let s = cx.global::<settings::Settings>().clone();
     log::info!("main services activated (catch_explorer_windows={})", s.catch_explorer_windows);
     background::sync_explorer_catch(s.catch_explorer_windows);
+    cursor_blur::take_over(&s);
     if std::env::var_os("RUSTYFILES_CONFIG_DIR").is_none() || std::env::var_os("RUSTYFILES_STATE_API").is_some() {
         state_api::apply(s.state_api, cx);
     }
@@ -1607,6 +1608,18 @@ pub(crate) fn start_mark(step: &str) {
     }
 }
 
+fn configure_text_encoding() {
+    // chardetng expects a country-code TLD. Use the same regional ANSI code
+    // page as the sidebar preview to select a hint for legacy Chinese text.
+    let hint: Option<&'static [u8]> = match rf_win::encoding::legacy_ansi_codepage() {
+        936 => Some(b"cn"),
+        950 => Some(b"tw"),
+        _ if rf_win::encoding::user_locale_is_turkish() => Some(b"tr"),
+        _ => None,
+    };
+    rf_core::textload::set_locale_hint(hint);
+}
+
 fn run_ui(interface: rf_ui::Interface, launch: impl FnOnce(&mut App) + 'static) {
     // (before the first swap chain of the process, or it does nothing: issue 6053)
     #[cfg(windows)]
@@ -2319,10 +2332,7 @@ pub fn main() {
         // (names the way Explorer orders them: pinyin on a Chinese Windows, accents beside their
         // base letter, issue 1071)
         rf_core::sort::set_char_collator(rf_win::collate::compare_chars);
-        // eski kod sayfalı metinlerin tahmini: Türkçe olmayan sistemde Türkçe ipucu verilmez
-        if !rf_win::encoding::user_locale_is_turkish() {
-            rf_core::textload::set_locale_hint(None);
-        }
+        configure_text_encoding();
         settings::apply_window_theme(cx);
         settings::prewarm_icon_pack(cx);
         cx.set_global(tags::load());

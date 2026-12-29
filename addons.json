@@ -419,7 +419,7 @@
     {
       "id": "rustycursor",
       "name": "rustycursor",
-      "version": "0.1.2",
+      "version": "0.1.4",
       "license": "MIT",
       "by": "community",
       "author": "LQuatre",
@@ -427,13 +427,13 @@
       "source": "https://github.com/LQuatre/rustycursor",
       "files": {
         "x64": {
-          "url": "https://github.com/LQuatre/rustycursor/releases/download/v0.1.2/rustycursor-0.1.2-x64.zip",
-          "sha256": "55b8562544dc2587638a234479ff2cbae11cb3aca976494b3577d78836e9c7ec",
-          "size": 11180931
+          "url": "https://github.com/LQuatre/rustycursor/releases/download/v0.1.4/rustycursor-0.1.4-x64.zip",
+          "sha256": "e6cdc05a4ef89577cc2b95fb9bf6bb983d4c60e7ddd3b59525487a0e40195a5a",
+          "size": 11228582
         }
       },
       "uninstall": "--uninstall",
-      "icon": "https://github.com/LQuatre/rustycursor/releases/download/v0.1.2/rustycursor-256.png",
+      "icon": "https://github.com/LQuatre/rustycursor/releases/download/v0.1.4/rustycursor-256.png",
       "summary": "Cursor packs for Windows in one click, with their authors and sources",
       "description": "A gallery of cursor packs, each with its author, licence and source. Hover a pack to try its arrow before you install it. Applies a pack without administrator rights, imports your own from a zip or a folder, puts your earlier cursors back, and can follow Windows' light and dark theme. Packs are downloaded from their authors' GitHub releases and checked by SHA-256. The program is unsigned.",
       "usage": "Install it, then Open it. Removing it restores your earlier cursors automatically (or use Restore at any time).",
@@ -441,12 +441,12 @@
         "zh-Hans": {
           "summary": "Windows 鼠标指针主题库：一键切换，清晰标明作者与来源",
           "description": "汇集多款鼠标指针主题并标明作者、许可证与来源。安装前将鼠标悬停在主题上即可实时预览指针效果。无需管理员权限即可应用主题，支持从 zip 或文件夹导入自定义指针、一键还原原有指针，并可随 Windows 深浅色主题自动切换。主题包从作者的 GitHub Releases 下载并通过 SHA-256 校验。程序未经过数字签名。",
-          "usage": "安装后点击“打开”即可使用。移除加载项时会自动还原你原有的指针（也可随时点击“Restore”还原）。"
+          "usage": "安装后点击“打开”即可使用。移除加载项时会自动还原你原有的指针（也可随时点击“还原”）。"
         },
         "ko-KR": {
           "summary": "한 번의 클릭으로 Windows 마우스 포인터 팩을 적용하고 제작자와 출처를 확인합니다.",
           "description": "각 제작자, 라이선스 및 출처가 표시된 마우스 포인터 팩 갤러리입니다. 팩에 포인터를 올리면 설치 전 화살표를 체험할 수 있습니다. 관리자 권한 없이 적용하고 ZIP 파일이나 폴더에서 직접 가져오며, 이전 포인터를 복원할 수 있습니다. Windows 밝은 모드 및 어두운 모드를 따를 수도 있습니다. 팩은 제작자의 GitHub 릴리스에서 다운로드하며 SHA-256으로 확인합니다. 프로그램에 디지털 서명이 없습니다.",
-          "usage": "설치 후 열기를 누르세요. 제거하면 이전 마우스 포인터를 자동으로 복원합니다(언제든 Restore 버튼으로 직접 복원할 수도 있습니다)."
+          "usage": "설치 후 열기를 누르세요. 제거하면 이전 마우스 포인터를 자동으로 복원합니다(언제든 복원 버튼으로 직접 복원할 수도 있습니다)."
         }
       }
     },
@@ -1026,7 +1026,7 @@
     {
       "id": "rustytree",
       "name": "RustyTree",
-      "version": "2612.28.7",
+      "version": "2612.29.10",
       "license": "MIT",
       "by": "community",
       "author": "gad-ass",
@@ -1034,30 +1034,30 @@
       "source": "https://github.com/gad-ass/rustytree",
       "files": {
         "x64": {
-          "url": "https://github.com/gad-ass/rustytree/releases/download/v2612.28.7/rustytree-2612.28.7-x64.zip",
-          "sha256": "8d4b67cf18dffcb01576b638b42b59f624b562ac2870b91e1ef04295b1eb68ce",
-          "size": 7533924
+          "url": "https://github.com/gad-ass/rustytree/releases/download/v2612.29.10/rustytree-2612.29.10-x64.zip",
+          "sha256": "e19c92da941ff828e7fe460f6bd15f543aba8c722fdadc279594b7780b9d584a",
+          "size": 8062331
         },
         "arm64": {
-          "url": "https://github.com/gad-ass/rustytree/releases/download/v2612.28.7/rustytree-2612.28.7-arm64.zip",
-          "sha256": "ad68ecff50cb2926c43739e8d7a1bb8d7803d481228e8060b5ee0274572c472c",
-          "size": 7098030
+          "url": "https://github.com/gad-ass/rustytree/releases/download/v2612.29.10/rustytree-2612.29.10-arm64.zip",
+          "sha256": "599bcf3d0f1fca2d3e201361772a7d91100ffda6fb48b70d9eb525d883a03d35",
+          "size": 7595049
         }
       },
       "uninstall": "--uninstall",
-      "icon": "https://github.com/gad-ass/rustytree/releases/download/v2612.28.7/rustytree-256.png",
+      "icon": "https://github.com/gad-ass/rustytree/releases/download/v2612.29.10/rustytree-256.png",
       "summary": "See what takes up the space on a drive: a folder tree beside a map of tiles",
-      "description": "RustyTree scans a drive or a folder and shows the folder tree and a treemap side by side, already while it scans. Tiles are coloured by size, by file type or by depth, and there are lists of the largest files, of the file types and of files with the same content, where a whole image sequence or simulation counts as one. A filter shows only the files you ask for, and numbered pictures are one row and one tile. It lists older versions too (film_v1, film_v2), says where something does not fit together, and marks nothing by itself. Space shows a file before you delete it, in the preview of rustyfiles (1.3.3 or later). Deleting goes to the Recycle Bin only, after a question, and is refused where the bin would not keep the file. It follows rustyfiles' theme, accent, font, text size, glass and language; 89 of its 178 texts were translated by machine. It needs no administrator rights; a faster scan of NTFS drives asks for them only when you choose it. It sends nothing over the network. The program is unsigned.",
+      "description": "RustyTree scans a drive or a folder and shows the folder tree and a treemap side by side, already while it scans. Tiles are coloured by size, by file type or by depth, and there are lists of the largest files, of the file types and of files with the same content, where a whole image sequence or simulation counts as one. A filter shows only the files you ask for, and numbered pictures are one row and one tile. It lists older versions too (film_v1, film_v2), says where something does not fit together, and marks nothing by itself. Space shows a file before you delete it, in the preview of rustyfiles (1.3.3 or later); if you do not have it, RustyTree offers to download the portable one for the preview. Deleting goes to the Recycle Bin only, after a question, and is refused where the bin would not keep the file. A strip at the bottom collects what you drag to it, moves it all after one question, and can empty the bin, after a question too. It follows rustyfiles' theme, accent, font, text size, glass and language; 134 of its 242 texts were translated by machine. It needs no administrator rights; a faster scan of NTFS drives asks for them only when you choose it. It uses the network only if you say yes to that download. The program is unsigned.",
       "usage": "Install it, press Open and choose a drive or a folder. Click a tile to find the file in the tree, double-click to look at one folder alone. The settings can add \"Scan with RustyTree\" to the menu of folders and drives (off until you turn it on); removing the add-on removes it.",
       "screenshots": [
-        "https://raw.githubusercontent.com/gad-ass/rustytree/v2612.28.7/docs/pictures/numbered.png",
-        "https://raw.githubusercontent.com/gad-ass/rustytree/v2612.28.7/docs/pictures/older-versions.png",
-        "https://raw.githubusercontent.com/gad-ass/rustytree/v2612.28.7/docs/pictures/filter.png"
+        "https://raw.githubusercontent.com/gad-ass/rustytree/v2612.29.10/docs/pictures/numbered.png",
+        "https://raw.githubusercontent.com/gad-ass/rustytree/v2612.29.10/docs/pictures/map-by-type.png",
+        "https://raw.githubusercontent.com/gad-ass/rustytree/v2612.29.10/docs/pictures/filter.png"
       ],
       "locales": {
         "zh-Hans": {
           "summary": "查看磁盘空间被什么占用：文件夹树与方块图并排显示",
-          "description": "RustyTree 扫描磁盘或文件夹，并在扫描过程中并排显示文件夹树和矩形树图。方块按大小、文件类型或层级着色，提供最大文件、文件类型及重复内容文件列表（整组图像序列或仿真数据算作一项）。筛选器只显示你指定的文件，编号图片合并为一行和一个方块。它还会列出旧版本（如 film_v1、film_v2）、指出不匹配之处，且不自动做任何标记。“空间”可在删除前通过 rustyfiles 预览文件（1.3.3 或更高版本）。删除仅移入回收站，且需先确认；若回收站无法保留该文件则拒绝删除。跟随 rustyfiles 的主题、强调色、字体、字号、玻璃效果和语言；178 条文案中有 89 条为机器翻译。无需管理员权限；仅当你选择更快扫描 NTFS 驱动器时才请求管理员权限。不联网。程序未签名。",
+          "description": "RustyTree 扫描磁盘或文件夹，并在扫描过程中并排显示文件夹树和矩形树图。方块按大小、文件类型或层级着色，提供最大文件、文件类型及重复内容文件列表（整组图像序列或仿真数据算作一项）。筛选器只显示你指定的文件，编号图片合并为一行和一个方块。它还会列出旧版本（如 film_v1、film_v2）、指出不匹配之处，且不自动做任何标记。“空间”可在删除前通过 rustyfiles 预览文件（1.3.3 或更高版本）；若未安装，RustyTree 会询问是否下载便携版仅用于预览。删除仅移入回收站，且需先确认；若回收站无法保留该文件则拒绝删除。可将项目拖到底部栏中收集，确认一次后一起移入回收站；也可在确认后清空回收站。跟随 rustyfiles 的主题、强调色、字体、字号、玻璃效果和语言；242 条文案中有 134 条为机器翻译。无需管理员权限；仅当你选择更快扫描 NTFS 驱动器时才请求管理员权限。仅在你同意下载预览组件时才联网。程序未签名。",
           "usage": "安装后点击“打开”，选择磁盘或文件夹。点击方块可在树中定位文件，双击可只看某个文件夹。设置中可将“用 RustyTree 扫描”加入文件夹和磁盘菜单（默认关闭）；卸载插件时会移除该项。"
         }
       }
@@ -1099,7 +1099,7 @@
     {
       "id": "kinoplay",
       "name": "KinoPlay",
-      "version": "0.1.1",
+      "version": "0.3.1",
       "license": "MIT",
       "by": "community",
       "author": "leonsivanaDev",
@@ -1107,19 +1107,27 @@
       "source": "https://github.com/leonsivanaDev/kinoplay",
       "files": {
         "x64": {
-          "url": "https://github.com/leonsivanaDev/kinoplay/releases/download/v0.1.1/kinoplay-0.1.1-x64.zip",
-          "sha256": "52ef7c5c2cfdba84056b29817f1f1364d88aa65df4ed08e25b65379cdbfce8fe",
-          "size": 8112174
+          "url": "https://github.com/leonsivanaDev/kinoplay/releases/download/v0.3.1/kinoplay-0.3.1-x64.zip",
+          "sha256": "77f8e041fa36a46a933a48559e5eb4a1bf5a99fa5f99f1f9abcd4353290ab957",
+          "size": 8327787
         }
       },
       "uninstall": "--uninstall",
-      "icon": "https://raw.githubusercontent.com/leonsivanaDev/kinoplay/v0.1.1/assets/app_icon.png",
+      "icon": "https://raw.githubusercontent.com/leonsivanaDev/kinoplay/v0.3.1/assets/app_icon.png",
       "summary": "Fast native Rust & GPUI video and audio player with Blurred glass UI (requires ffmpeg & ffprobe in PATH).",
-      "description": "KinoPlay is a lightweight, native media player for Windows built with Rust and GPUI. It provides instant cached library startup, responsive uniform grid cards, sorting and grouping by date, name, and size, full-canvas video playback with auto-hiding controls, a docked Mini-Player, and Windows Open With integration. Note: requires ffmpeg and ffprobe installed in your system PATH for media probing, decoding, and thumbnails.",
-      "usage": "Make sure ffmpeg and ffprobe are in your PATH, then install and open KinoPlay to browse Music, Videos, and Downloads or pass any media file path on the command line. Use Configuracion -> Asociar con RustyFiles / Windows to register Open With; uninstalling runs kinoplay.exe --uninstall to remove those registry entries.",
+      "description": "KinoPlay is a lightweight, native media player for Windows built with Rust and GPUI. Completely redesigned UI with Blur, Transparent, and Solid glass surfaces, Editorial Ivory / Dark Room / Automatic themes with custom accent and background colors, live RustyFiles look.json tracking, 4-column video grid, navigable folder explorer, mixed playlists with floating Up Next drawer, circular disc music player, Ko-fi support dialog, and Windows Open With integration. Note: requires ffmpeg and ffprobe installed in your system PATH for media probing, decoding, and thumbnails.",
+      "usage": "Make sure ffmpeg and ffprobe are in your PATH, then install and open KinoPlay to browse Music, Videos, Folders, and Playlists or pass media paths on the command line. KinoPlay follows RustyFiles live appearance (look.json / --theme / --lang) by default and can be customized in Settings; uninstalling runs kinoplay.exe --uninstall to remove Open With registry entries.",
       "screenshots": [
-        "https://raw.githubusercontent.com/leonsivanaDev/kinoplay/v0.1.1/docs/screenshots/home.png",
-        "https://raw.githubusercontent.com/leonsivanaDev/kinoplay/v0.1.1/docs/screenshots/miniplayer.png"
+        "https://raw.githubusercontent.com/leonsivanaDev/kinoplay/v0.3.1/docs/screenshots/demo_01_onboarding.png",
+        "https://raw.githubusercontent.com/leonsivanaDev/kinoplay/v0.3.1/docs/screenshots/demo_02_home.png",
+        "https://raw.githubusercontent.com/leonsivanaDev/kinoplay/v0.3.1/docs/screenshots/demo_03_videos.png",
+        "https://raw.githubusercontent.com/leonsivanaDev/kinoplay/v0.3.1/docs/screenshots/demo_04_music.png",
+        "https://raw.githubusercontent.com/leonsivanaDev/kinoplay/v0.3.1/docs/screenshots/demo_05_folders.png",
+        "https://raw.githubusercontent.com/leonsivanaDev/kinoplay/v0.3.1/docs/screenshots/demo_06_playlists.png",
+        "https://raw.githubusercontent.com/leonsivanaDev/kinoplay/v0.3.1/docs/screenshots/demo_07_favorites.png",
+        "https://raw.githubusercontent.com/leonsivanaDev/kinoplay/v0.3.1/docs/screenshots/demo_08_settings.png",
+        "https://raw.githubusercontent.com/leonsivanaDev/kinoplay/v0.3.1/docs/screenshots/demo_09_video_player.png",
+        "https://raw.githubusercontent.com/leonsivanaDev/kinoplay/v0.3.1/docs/screenshots/demo_10_music_player.png"
       ],
       "locales": {
         "zh-Hans": {
@@ -1219,6 +1227,39 @@
         "https://raw.githubusercontent.com/alekszbono/rustyglow/v0.2.1/assets/colours.png",
         "https://raw.githubusercontent.com/alekszbono/rustyglow/v0.2.1/assets/library.png",
         "https://raw.githubusercontent.com/alekszbono/rustyglow/v0.2.1/assets/matching.png"
+      ]
+    },
+    {
+      "id": "rustytouchpad",
+      "name": "RustyTouchpad",
+      "version": "0.4.0",
+      "license": "MIT",
+      "by": "community",
+      "author": "zaremohammadtaha-hub",
+      "experimental": true,
+      "source": "https://github.com/zaremohammadtaha-hub/rustytouchpad",
+      "files": {
+        "x64": {
+          "url": "https://github.com/zaremohammadtaha-hub/rustytouchpad/releases/download/v0.4.0/rustytouchpad-0.4.0-x64.zip",
+          "sha256": "27f667f3a70d6f07130a0b37d80ce03f9a7bd0b2b49464e9953bdd200d6ca219",
+          "size": 355268
+        },
+        "arm64": {
+          "url": "https://github.com/zaremohammadtaha-hub/rustytouchpad/releases/download/v0.4.0/rustytouchpad-0.4.0-arm64.zip",
+          "sha256": "f8b16625691a1368162d32e913aaf881dea697d73b7e0bfaedea98328e350319",
+          "size": 337095
+        }
+      },
+      "uninstall": "--uninstall",
+      "icon": "https://raw.githubusercontent.com/zaremohammadtaha-hub/rustytouchpad/v0.4.0/assets/rustytouchpad-256.png",
+      "summary": "Touchpad gestures for rustyfiles: a launcher to customise every swipe and tap of two, three and four fingers, smooth volume and brightness, HUD themes and materials",
+      "description": "Touchpad gestures read straight from the precision touchpad's raw HID reports, with a launcher where every slot is customisable — two-, three- and four-finger taps, double taps and swipes in all four directions (eighteen slots) — and each can run one of some forty actions: Show Desktop, last window, next window, minimise/maximise/close window, lock the PC, open rustyfiles, Explorer, Terminal, Settings or a screenshot, tab and navigation shortcuts, editing, media keys, and smooth volume/brightness steps. Tuning sliders set the swipe distances, the level step (1–10%), tap time and the double-tap window shared by two, three and four fingers, with inverted axes and unmute switches. The HUD capsule sits at the bottom centre (or top/corners) and can use rustyfiles' look.json live (theme, colours, accent, font, text size, material), the Windows theme, or Light/Dark/Black, with Auto, HyperGlass, Glass, Solid, Mica or Acrylic materials and a live preview. Volume and brightness show the same capsule; when rustyfiles is the shell and its HyperIsland is on, a built-in panel brightness step puts rustyfiles' own HyperIsland capsule away for the moment so only this capsule is seen. It sends nothing over the network and asks for no administrator rights.",
+      "usage": "Install it, then Open it or click its tray icon to open the launcher. On the Gestures page pick an action for every tap, double tap and swipe of two, three and four fingers; on Tuning change the distances, the step size and the tap times; on Appearance choose the HUD's theme, material and position; on General turn on Start with Windows or reset the settings. Everything applies at once. Two-finger swipes, two-finger double tap and four-finger double tap do nothing until you give them an action, so two-finger scrolling keeps working. Set Windows' own 3- and 4-finger touchpad gestures to Nothing so they do not act on the same swipes. --uninstall removes the start-with-Windows entry and the add-on's own settings and log.",
+      "screenshots": [
+        "https://raw.githubusercontent.com/zaremohammadtaha-hub/rustytouchpad/v0.4.0/assets/launcher-gestures.png",
+        "https://raw.githubusercontent.com/zaremohammadtaha-hub/rustytouchpad/v0.4.0/assets/launcher-tuning.png",
+        "https://raw.githubusercontent.com/zaremohammadtaha-hub/rustytouchpad/v0.4.0/assets/launcher-appearance.png",
+        "https://raw.githubusercontent.com/zaremohammadtaha-hub/rustytouchpad/v0.4.0/assets/hud-volume.png"
       ]
     }
   ]

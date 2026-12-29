@@ -361,6 +361,12 @@ fn with_image_crate_frames(
     Ok(Decoded { source: DecodedSource::Image, frames: vec![(to_bgra(fitted), 0)], orientation, exif, width, height })
 }
 
+/// Whether an extension (in lower case) is an SVG drawing's. A `.svghmi` is one too: Siemens' WinCC Unified adds elements and attributes
+/// of its own namespace to an SVG, and the reader passes over those (issue 7796).
+pub fn is_svg(ext: &str) -> bool {
+    matches!(ext, "svg" | "svgz" | "svghmi")
+}
+
 /// An SVG file's picture for a thumbnail, at most `size` on its long side (resvg, the reader the preview uses). `None` for a file
 /// that is too big or does not read. Issue 1001: Windows has no thumbnail provider for SVG of its own, so the list showed a
 /// generic icon for every SVG, while the preview drew it.
@@ -748,7 +754,7 @@ pub fn dimensions(path: &Path) -> Option<(u32, u32)> {
             return Some(design_size(img.width(), img.height(), u32::MAX));
         }
     }
-    if ext == "svg" || ext == "svgz" {
+    if is_svg(&ext) {
         let bytes = std::fs::read(path).ok()?;
         let tree = resvg::usvg::Tree::from_data(&bytes, &resvg::usvg::Options::default(), &svg_resolvers()).ok()?;
         return Some((tree.size().width().round() as u32, tree.size().height().round() as u32));
@@ -1112,7 +1118,7 @@ fn decode_full_with_orientation(
         return Ok(d);
     }
     let bytes = std::fs::read(path).with_context(|| path.display().to_string())?;
-    if ext == "svg" || ext == "svgz" {
+    if is_svg(&ext) {
         return svg(&bytes, max_side);
     }
     if !raw {
@@ -1295,6 +1301,25 @@ mod tests {
         assert!(b.width.max(b.height) <= 96 && b.width.max(b.height) >= 48, "{}x{}", b.width, b.height);
         assert!(b.data.chunks_exact(4).any(|p| p[3] > 0), "something is drawn");
         assert!(svg_thumbnail(&data("look/a.png"), 96).is_none(), "a picture that is no SVG gives none");
+    }
+
+    /// Issue 7796: what WinCC Unified adds to an SVG does not keep the drawing from being read. The binding in `fill` stands in its own
+    /// namespace, beside the plain colour.
+    #[test]
+    fn a_siemens_svghmi_is_drawn_as_the_svg_it_is() {
+        let path = std::env::temp_dir().join(format!("rf-hmi-{}.svghmi", std::process::id()));
+        let text = r##"<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:hmi="http://svg.siemens.com/hmi/" xmlns:hmi-bind="http://svg.siemens.com/hmi/bind/" viewBox="0 0 40 20">
+<hmi:self type="widget" displayName="Valve" name="extended.Valve" version="1.0.0" performanceClass="L"><hmi:paramDef name="Color" type="HmiColor" default="0xFFFF0000"/></hmi:self>
+<rect width="40" height="20" fill="#ff0000" hmi-bind:fill="{{Converter.RGBA(ParamProps.Color)}}"/></svg>"##;
+        std::fs::write(&path, text).unwrap();
+        let (size, full, small) = (dimensions(&path), decode_full(&path, 4096), svg_thumbnail(&path, 40));
+        let _ = std::fs::remove_file(&path);
+        assert_eq!(size, Some((40, 20)));
+        assert!(full.is_ok());
+        let small = small.expect("a thumbnail");
+        let middle = ((small.height / 2 * small.width + small.width / 2) * 4) as usize;
+        assert_eq!(small.data[middle..middle + 4], [0, 0, 255, 255], "the red box");
     }
 
     #[test]
