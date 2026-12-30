@@ -12301,7 +12301,7 @@ impl FolderView {
             d
         };
         h_flex()
-            .h(px(if cx.global::<crate::settings::Settings>().windows_file_explorer_theme { 32. } else { 30. }))
+            .h(px(header_height(cx.global::<crate::settings::Settings>())))
             // (the scrollbar and the room kept for it are at the right whichever way the window reads, and a padding turns round with
             // the layout: the titles stood 20 px beside their columns right to left, issue 5608)
             .map(|d| match gpui::layout_rtl() {
@@ -16252,6 +16252,12 @@ fn marquee_reach(pos: (f32, f32), area: (f32, f32, f32, f32)) -> ((f32, f32), f3
     ((pos.0.clamp(l, r.max(l)), pos.1.clamp(t, b.max(t))), over)
 }
 
+/// The height of the column header, in the interface's units. The preview pane's "2 files selected" bar beside it has the same one, so
+/// that their lower lines meet (seen under #5569).
+pub(crate) fn header_height(s: &crate::settings::Settings) -> f32 {
+    if s.windows_file_explorer_theme { 32. } else { 30. }
+}
+
 /// How fast the list scrolls under a selection box, in px a second, for a pointer `over` px past the top (negative: up) or the
 /// bottom edge: quicker the further out, between a walk and a run.
 fn marquee_scroll_speed(over: f32) -> f32 {
@@ -17080,7 +17086,8 @@ pub(crate) fn open_in_background_sorted(path: PathBuf, key: SortKey, ascending: 
                 let _ = std::fs::create_dir_all(&dir);
                 let local = dir.join(name);
                 if let Err(e) = rf_win::remote::download(&path.to_string_lossy(), &local) {
-                    log::warn!("ftp download {path:?}: {e}");
+                    // (the address can hold the server's password, and this log is what people send in with a report)
+                    log::warn!("ftp download {:?}: {e}", rf_core::history::redact_credentials(&path.to_string_lossy()));
                     return None;
                 }
                 local

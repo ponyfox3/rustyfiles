@@ -97,21 +97,21 @@
     {
       "id": "hypersnip",
       "name": "hypersnip",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "license": "MIT",
       "by": "rustyfiles",
       "experimental": true,
       "source": "https://github.com/gelenmedya/hypersnip",
       "files": {
         "x64": {
-          "url": "https://github.com/gelenmedya/hypersnip/releases/download/v0.2.4/hypersnip-0.2.4-x64.zip",
-          "sha256": "1e5e5e34cc08fcf9569b30af26eea1657cd989678c9ef2b99f047e983ec8b986",
-          "size": 13881769
+          "url": "https://github.com/gelenmedya/hypersnip/releases/download/v0.2.5/hypersnip-0.2.5-x64.zip",
+          "sha256": "7d951e464ac1ccba5a52fbcb4b508f0f0e7cd1ff2133eb12dc5d392b155104a8",
+          "size": 13888036
         },
         "arm64": {
-          "url": "https://github.com/gelenmedya/hypersnip/releases/download/v0.2.4/hypersnip-0.2.4-arm64.zip",
-          "sha256": "59e23d718043ca4717b3b67d79dd37b50ab33f619b0385c8fffe8f4c0f9074e9",
-          "size": 13360143
+          "url": "https://github.com/gelenmedya/hypersnip/releases/download/v0.2.5/hypersnip-0.2.5-arm64.zip",
+          "sha256": "e10f8a593a997cb1792c51a6ae4712b0101c89018d36a5e98bc729bfd48c00d9",
+          "size": 13356817
         }
       },
       "icon": "https://raw.githubusercontent.com/gelenmedya/hypersnip/main/assets/hypersnip-256.png",
@@ -567,18 +567,18 @@
     {
       "id": "wyspa",
       "name": "Ripple Island",
-      "version": "0.3.8",
+      "version": "0.3.10",
       "license": "MIT",
       "by": "community",
       "author": "DrQwerciaks",
       "experimental": true,
       "source": "https://github.com/DrQwerciaks/wyspa",
-      "icon": "https://raw.githubusercontent.com/DrQwerciaks/wyspa/v0.3.8/assets/ripple-256.png",
+      "icon": "https://raw.githubusercontent.com/DrQwerciaks/wyspa/v0.3.10/assets/ripple-256.png",
       "files": {
         "x64": {
-          "url": "https://github.com/DrQwerciaks/wyspa/releases/download/v0.3.8/wyspa-0.3.8-x64.zip",
-          "sha256": "5a65b3c44d6d422bc10be81abfb9170d526ac511affb69772ba5aabe138459c3",
-          "size": 3013524
+          "url": "https://github.com/DrQwerciaks/wyspa/releases/download/v0.3.10/wyspa-0.3.10-x64.zip",
+          "sha256": "181ccb329fc9baa4ea067d697c8ed0b0e6fa04729b8ed4efeff949fe7f8e9e46",
+          "size": 3062006
         }
       },
       "uninstall": "--uninstall",
@@ -586,12 +586,12 @@
       "description": "A small pill at the top edge of the screen that opens when you hover it. It takes rustyfiles' colours, accent, font, text size, language and HyperGlass, and follows them while it runs. Music has a large cover, volume and synced lyrics; while a music player or a music website plays, the closed island comes out a little with how far the song is, the cover and title, the lyrics flowing along as they are sung, and bars that move to that app's sound (nothing of it is kept), and it can take the cover's colour, which flows into the next song's; it can show on every screen; pushed up, the island stays away as a thin line until you pull it back; Files shows the drives, your pinned folders (they open in rustyfiles), the files opened last and how far a running copy or a HyperDownload download is; files dragged onto the island go to a folder or a drive, or stay on the shelf; the Clock tab has alarms (the island has to run for them to ring), the time and temperature in other cities, a stopwatch and a timer; then a shelf for files, clipboard history, calendar, notes, weather, screenshots and conversions, notifications by date or by app and quick controls. Its tabs can be dragged into your order, its animations can be calmer or quicker, it can stay hidden until the pointer rests at the top edge, and it asks before it deletes. More tabs can be turned on in its Settings, among them a terminal, which runs what you type in PowerShell or cmd with the rights of your account. It hides while a program is full screen. It goes online only for lyrics (title and artist, to LRCLIB), the weather in the Widgets and Clock tabs (the places you type, to Open-Meteo), calendars you add by link and, if you turn that tab on, wallpapers (Bing, Wallhaven, Lorem Picsum). Called Wyspa up to 0.1.0. Ideas and testing for most of 0.3.0: IAmSympathy. Built on PixelPerch by Rover1218 (MIT).",
       "usage": "Install it, then Open it. Hover the top edge of the screen. The gear at the right of its tabs opens its Settings, as does opening it again; starting with Windows is there too and off at first. Settings and data are in %APPDATA%\\Wyspa.",
       "screenshots": [
-        "https://raw.githubusercontent.com/DrQwerciaks/wyspa/v0.3.8/assets/music.png",
-        "https://raw.githubusercontent.com/DrQwerciaks/wyspa/v0.3.8/assets/files.png",
-        "https://raw.githubusercontent.com/DrQwerciaks/wyspa/v0.3.8/assets/clock.png",
-        "https://raw.githubusercontent.com/DrQwerciaks/wyspa/v0.3.8/assets/popup.png",
-        "https://raw.githubusercontent.com/DrQwerciaks/wyspa/v0.3.8/assets/clipboard.png",
-        "https://raw.githubusercontent.com/DrQwerciaks/wyspa/v0.3.8/assets/shelf.png"
+        "https://raw.githubusercontent.com/DrQwerciaks/wyspa/v0.3.10/assets/music.png",
+        "https://raw.githubusercontent.com/DrQwerciaks/wyspa/v0.3.10/assets/files.png",
+        "https://raw.githubusercontent.com/DrQwerciaks/wyspa/v0.3.10/assets/clock.png",
+        "https://raw.githubusercontent.com/DrQwerciaks/wyspa/v0.3.10/assets/popup.png",
+        "https://raw.githubusercontent.com/DrQwerciaks/wyspa/v0.3.10/assets/clipboard.png",
+        "https://raw.githubusercontent.com/DrQwerciaks/wyspa/v0.3.10/assets/shelf.png"
       ],
       "locales": {
         "zh-Hans": {
@@ -1065,18 +1065,18 @@
     {
       "id": "ripple-dock",
       "name": "Ripple Dock",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "license": "MIT",
       "by": "community",
       "author": "DrQwerciaks",
       "experimental": true,
       "source": "https://github.com/DrQwerciaks/ripple-dock",
-      "icon": "https://raw.githubusercontent.com/DrQwerciaks/ripple-dock/v0.1.4/assets/icon-256.png",
+      "icon": "https://raw.githubusercontent.com/DrQwerciaks/ripple-dock/v0.1.5/assets/icon-256.png",
       "files": {
         "x64": {
-          "url": "https://github.com/DrQwerciaks/ripple-dock/releases/download/v0.1.4/rippledock-0.1.4-x64.zip",
-          "sha256": "0fd8372c2e19946dda9f0962bf7f4b5ade256e86c684cd08f49efc2265f815fa",
-          "size": 830030
+          "url": "https://github.com/DrQwerciaks/ripple-dock/releases/download/v0.1.5/rippledock-0.1.5-x64.zip",
+          "sha256": "e091d08c2d90e1a8a94fb376d07fcf7e97d6c2fbecb3f8c4d9cf13d54ddf96ca",
+          "size": 814090
         }
       },
       "uninstall": "--uninstall",
@@ -1084,9 +1084,9 @@
       "description": "It stands beside the clock in the dock's own glass and height. Music: cover, title, previous, pause, next and, if you turn them on, the song's words running along. Discord: who is in the call, who speaks and who is muted, mute and deafen with a click. Batteries: percent and a bar for each wireless device, with two short notes and a word when one gets its cable or loses it. Two more buttons, off until you turn them on: the sound to the next output, and the microphone muted for every program. Each part can be turned off and put in your order. Pull the pill by its left end and it becomes small, with the cover as a turning record. Twelve themes, your own #hex colours or a theme.css file, the cover's colour, or Ripple Island's theme. It hides while a program is full screen. It goes online only for lyrics (title, artist, album and length, to lrclib.net; off until you turn them on) and for Discord once you connect it, with a Discord app of your own. Ideas and testing for its sister, Ripple Island: IAmSympathy. The music part comes from PixelPerch by Rover1218 (MIT).",
       "usage": "Install it, then Open it. The pill appears beside the clock in the dock. Right-click it for the menu and Settings; the window at the first start shows how to connect Discord. Settings are in %APPDATA%\\Ripple Dock; starting with Windows is off at first.",
       "screenshots": [
-        "https://raw.githubusercontent.com/DrQwerciaks/ripple-dock/v0.1.4/assets/dock.png",
-        "https://raw.githubusercontent.com/DrQwerciaks/ripple-dock/v0.1.4/assets/settings.png",
-        "https://raw.githubusercontent.com/DrQwerciaks/ripple-dock/v0.1.4/assets/menu.png"
+        "https://raw.githubusercontent.com/DrQwerciaks/ripple-dock/v0.1.5/assets/dock.png",
+        "https://raw.githubusercontent.com/DrQwerciaks/ripple-dock/v0.1.5/assets/settings.png",
+        "https://raw.githubusercontent.com/DrQwerciaks/ripple-dock/v0.1.5/assets/menu.png"
       ],
       "locales": {
         "zh-Hans": {

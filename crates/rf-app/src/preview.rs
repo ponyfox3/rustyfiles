@@ -2701,8 +2701,10 @@ fn prop_row(p: &Palette, k: &'static str, v: String) -> impl IntoElement {
         .child(div().flex_1().min_w_0().overflow_hidden().child(v))
 }
 
-/// The height of the bar over the pane while two files are selected (issue 1915).
-const PAIR_BAR_H: f32 = 36.;
+/// The height of the bar over the pane while two files are selected (issue 1915): the column header's, which it stands beside.
+fn pair_bar_height(cx: &App) -> f32 {
+    crate::folder_view::header_height(cx.global::<crate::settings::Settings>())
+}
 
 impl Render for Preview {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
@@ -2729,8 +2731,8 @@ impl Render for Preview {
             }
             None => {
                 // the bottom pane lays its parts out from its height (`render_wide`): the bar takes its share of it
-                let wide = self.wide;
-                self.wide = wide.map(|(w, h)| (w, (h - PAIR_BAR_H).max(0.)));
+                let (wide, bar_h) = (self.wide, pair_bar_height(cx));
+                self.wide = wide.map(|(w, h)| (w, (h - bar_h).max(0.)));
                 let body = self.render_pane(window, cx);
                 self.wide = wide;
                 body
@@ -2753,7 +2755,7 @@ impl Preview {
         h_flex()
             .w_full()
             .flex_shrink_0()
-            .h(px(PAIR_BAR_H))
+            .h(px(pair_bar_height(cx)))
             .px_3()
             .gap_2()
             .items_center()
@@ -2765,7 +2767,7 @@ impl Preview {
                     .id("pair-compare")
                     .flex_shrink_0()
                     .px_3()
-                    .py_1()
+                    .py(px(2.))
                     .rounded(theme::RADIUS_SM)
                     .bg(p.hover)
                     .hover(|s| s.bg(p.pressed))

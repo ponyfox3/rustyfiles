@@ -14,6 +14,7 @@
 //! pair, stereo to mono averages, 5.1 (WAVE order L R C LFE Ls Rs) to stereo uses the usual
 //! ITU weights (centre and surrounds at -3 dB, LFE dropped) scaled by 1/(1 + 2 x 0.707) so that
 //! full-scale input cannot clip. 3.0 (L R C) and 5.0 (L R C Ls Rs) go the same way.
+//! 5.0 to 5.1 or more leaves the LFE silent.
 
 use std::f64::consts::PI;
 
@@ -169,6 +170,11 @@ pub fn map_channels(input: &[f32], from: usize, to: usize, out: &mut Vec<f32>) {
                 out.push((f[0] + H * f[2] + H * f[4] + H * f[6]) * g);
                 out.push((f[1] + H * f[2] + H * f[5] + H * f[7]) * g);
             }
+            (5, 6..) => {
+                // 5.0 has no LFE, and the device's comes before its surrounds
+                out.extend([f[0], f[1], f[2], 0.0, f[3], f[4]]);
+                out.extend(std::iter::repeat_n(0.0, to - 6));
+            }
             _ => {
                 // the channels both have in common, the rest silent (or dropped)
                 for c in 0..to {
@@ -267,6 +273,12 @@ mod tests {
             o.clear();
             map_channels(&vec![1.0; from], from, 2, &mut o);
             assert!(o.iter().all(|&x| x <= 1.0001 && x > 0.5), "{from}: {o:?}");
+        }
+        // on a 5.1 or 7.1 device 5.0 leaves the LFE silent and its surrounds are the device's
+        for to in [6, 8] {
+            o.clear();
+            map_channels(&[1.0, 2.0, 3.0, 4.0, 5.0], 5, to, &mut o);
+            assert_eq!(o, [1.0, 2.0, 3.0, 0.0, 4.0, 5.0, 0.0, 0.0][..to]);
         }
         // the surrounds of 5.0 stay on their side
         o.clear();

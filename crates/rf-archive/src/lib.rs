@@ -769,6 +769,13 @@ fn exact(p: &Path) -> Cow<'_, Path> {
     PathBuf::from(out).into()
 }
 
+/// Where the member listed as `name` is written below the folder it is extracted into: on Windows a character a file cannot have
+/// becomes `_`, and a device's name gets one at its end. [`Options::only`] is matched against this path. `None` for the archive's
+/// root and for a name that is refused.
+pub fn written_as(name: &str) -> Option<PathBuf> {
+    sanitize(name).ok().flatten()
+}
+
 /// Validates an archive member name and turns it into a relative path. `Ok(None)` for names
 /// that denote the archive root (`./`, empty). Errors on anything that could escape the target.
 fn sanitize(name: &str) -> Result<Option<PathBuf>> {

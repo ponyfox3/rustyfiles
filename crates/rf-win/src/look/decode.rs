@@ -452,7 +452,8 @@ fn wic(path: &Path, max_side: u32) -> anyhow::Result<Decoded> {
     use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance};
     use windows::core::{Interface, PCWSTR};
     crate::shell::ensure_com();
-    let w = crate::wide::wide(path);
+    // (the `\\?\` form: past 260 characters a plain path is not found by Windows' codecs)
+    let w = crate::wide::long_path(path);
     unsafe {
         let f: IWICImagingFactory = CoCreateInstance(&CLSID_WICImagingFactory, None, CLSCTX_INPROC_SERVER)?;
         let dec = f.CreateDecoderFromFilename(PCWSTR(w.as_ptr()), None, GENERIC_READ, WICDecodeMetadataCacheOnDemand)?;
@@ -784,7 +785,7 @@ pub fn dimensions(path: &Path) -> Option<(u32, u32)> {
     use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance};
     use windows::core::PCWSTR;
     crate::shell::ensure_com();
-    let w = crate::wide::wide(path);
+    let w = crate::wide::long_path(path);
     unsafe {
         let f: IWICImagingFactory = CoCreateInstance(&CLSID_WICImagingFactory, None, CLSCTX_INPROC_SERVER).ok()?;
         let dec = f.CreateDecoderFromFilename(PCWSTR(w.as_ptr()), None, GENERIC_READ, WICDecodeMetadataCacheOnDemand).ok()?;
@@ -1891,5 +1892,25 @@ mod tests {
         let b = own_picture_thumbnail(&file, 64).expect("the first frame");
         assert_eq!((b.width, b.height), (16, 12));
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Windows' codecs were given a plain path: past 260 characters a picture only they read (HEIC, JPEG XL, a camera's RAW) was not
+    /// read or measured.
+    #[test]
+    fn windows_codecs_read_pictures_past_260_characters() {
+        let base = std::env::temp_dir().join(format!("rf-wic-long-{}", std::process::id()));
+        let deep = base.join("a".repeat(120)).join("b".repeat(120));
+        std::fs::create_dir_all(&deep).unwrap();
+        let mut bytes = std::io::Cursor::new(Vec::new());
+        image::RgbImage::new(40, 20).write_to(&mut bytes, image::ImageFormat::Png).unwrap();
+        // (Windows reads a file by what is in it: under these names only its codecs are asked)
+        let (raw, jxl) = (deep.join("p.dng"), deep.join("p.jxl"));
+        for p in [&raw, &jxl] {
+            std::fs::write(p, bytes.get_ref()).unwrap();
+        }
+        let measured = dimensions(&raw);
+        let read = decode_jxl(&jxl, 64).ok().map(|b| (b.width, b.height));
+        let _ = std::fs::remove_dir_all(&base);
+        assert_eq!((measured, read), (Some((40, 20)), Some((40, 20))));
     }
 }

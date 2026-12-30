@@ -205,9 +205,11 @@ pub struct MiddleIsland {
     levels: LevelStore,
     /// The dock unit (the display scale times the dock's size) the cached icons were asked for.
     icon_scale: f32,
+    /// Whether Windows was in its dark theme when the cached icons were asked for.
+    icon_dark: bool,
     /// The magnification's peak factor the sizes of the cached icons were worked out for; a stronger setting asks again.
     levels_peak: f32,
-    /// Counts the times the icons were asked for again (a new unit or peak): a load that ends under an older number is dropped.
+    /// Counts the times the icons were asked for again (a new unit, peak or theme): a load that ends under an older number is dropped.
     icon_gen: u32,
     /// Where the pointer last was over the dock (logical px from the REST island's left edge); `None` before it first came. It stays
     /// where it was when the pointer leaves, so the bell shrinks away in place.
@@ -378,6 +380,7 @@ impl MiddleIsland {
             levels: LevelStore::default(),
             // (the dock is not in the host's list yet while its islands are made: a secondary dock's unit is asked for at its first load)
             icon_scale: if mon.is_home() { host::env_on(mon, cx).unit() } else { 0.0 },
+            icon_dark: host::env_on(mon, cx).dark,
             levels_peak: 0.0,
             icon_gen: 0,
             pointer_x: None,
@@ -696,6 +699,12 @@ impl MiddleIsland {
         cx.notify();
     }
 
+    /// Windows went from its dark theme to the light one or back: Store apps can have another icon there.
+    pub fn theme_changed(&mut self, cx: &mut Context<Self>) {
+        self.load_icons(cx);
+        cx.notify();
+    }
+
     /// The dock came back up or went away (auto-hide or a full-screen program): the minimize targets follow at once, without waiting
     /// for a frame the hidden island may never draw (issue 2759).
     pub fn visibility_changed(&mut self, cx: &mut Context<Self>) {
@@ -720,10 +729,11 @@ impl MiddleIsland {
         let scale = env.unit();
         // the sizes the icons are kept at: the rest size, the peak of the magnification in force, the steps between
         let peak = cx.global::<Settings>().dock_hover().strength().peak();
-        if self.scale_changed(cx) || peak > self.levels_peak + 0.001 {
-            // the bitmaps were made for another unit (the monitor's scale or the dock's size changed) or for a weaker magnification:
-            // ask again for all of them, and keep drawing the old ones until the new arrive
+        if self.scale_changed(cx) || peak > self.levels_peak + 0.001 || env.dark != self.icon_dark {
+            // the bitmaps were made for another unit (the monitor's scale or the dock's size changed), for a weaker magnification or for
+            // the other theme: ask again for all of them, and keep drawing the old ones until the new arrive
             self.icon_scale = scale;
+            self.icon_dark = env.dark;
             self.levels_peak = peak;
             self.icon_gen = self.icon_gen.wrapping_add(1);
             self.icons.mark_stale();
